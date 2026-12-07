@@ -42,6 +42,28 @@ The external-camera XML requests two V4L2 MMAP buffers, matching v4l2loopback.
 Waydroid's stock host properties are kept on `gralloc=default` and
 SwiftShader/ANGLE display rendering.
 
+## TikTok Tablet Profile
+
+Apply a reversible Lenovo Yoga Book YB1-X90F identity, an actual x86_64 tablet,
+and set both the host Waydroid window and Android display to `1280x800` at
+`160 dpi`:
+
+```bash
+scripts/configure-waydroid-tablet.sh
+```
+
+The script preserves Waydroid's `x86_64,x86` ABI list and backs up the original
+configuration and boot properties. Restore them with:
+
+```bash
+scripts/configure-waydroid-tablet.sh --restore
+```
+
+Clear Play Store storage after applying a profile so cached compatibility data
+is discarded. Device identity spoofing does not add ARM translation: if TikTok's
+current Play package has no x86/x86_64 build, Play Store will still withhold it
+or the ARM-only APK will fail to run.
+
 ## Documentation
 
 - [docs/option-a-custom-hal-prompt.md](docs/option-a-custom-hal-prompt.md) - Original architecture specification.
