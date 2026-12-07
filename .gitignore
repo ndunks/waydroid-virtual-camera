@@ -1,0 +1,8 @@
+.toolchain/
+out/
+build/
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.a
